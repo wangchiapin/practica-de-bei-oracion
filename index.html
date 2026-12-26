@@ -2313,5 +2313,9 @@ if(document.readyState!=='loading')render();
   setTimeout(function () { HG.visit(); }, 2500);   // 等遊戲載完再記訪客
 })();
 </script>
+<script>
+/* 老師使用紀錄：在老師管理中心登入過的瀏覽器才載入（學生不會多載入），開始一局記一次。說明見 profesor 的 README、js/usage.js */
+try { if (location.hostname === 'wangchiapin.github.io' && localStorage.getItem('profesor.teacher')) { var tuS = document.createElement('script'); tuS.src = '/profesor/js/usage.js'; tuS.dataset.game = 'bei'; document.body.appendChild(tuS); } } catch (e) {}
+</script>
 </body>
 </html>
