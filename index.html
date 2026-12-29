@@ -1613,7 +1613,7 @@ let spId=0;
 function vLang(v){return String((v&&v.lang)||'').toLowerCase().replace(/_/g,'-');}
 function isMandVoice(v){const l=vLang(v);if(l.indexOf('yue')===0||l.indexOf('zh-hk')===0)return false;return l==='zh'||l.indexOf('zh-')===0||l.indexOf('cmn')===0;}
 function getVoice(){try{const vs=speechSynthesis.getVoices();return vs.find(v=>['zh-tw','cmn-tw','zh-hant-tw'].includes(vLang(v)))||vs.find(isMandVoice)||null;}catch(e){return null;}}
-function utter(text,rate){const u=new SpeechSynthesisUtterance(text);u.lang='zh-TW';u.rate=rate;const v=getVoice();if(v)u.voice=v;speechSynthesis.speak(u);return u;}
+function utter(text,rate){const u=new SpeechSynthesisUtterance(text.replace(/[風风]/g,'封'));u.lang='zh-TW';u.rate=rate;const v=getVoice();if(v)u.voice=v;speechSynthesis.speak(u);return u;}
 function speak(text){try{if(!('speechSynthesis' in window))return;spId++;speechSynthesis.cancel();utter(text,rateNow());}catch(e){}}
 /* 逐詞聽：詞與詞之間的停頓、單詞最長等待時間，隨語速調整（慢 0.45 / 中 0.65 / 快 0.85） */
 const wordGap=()=>Math.round(420*0.65/rateNow());
