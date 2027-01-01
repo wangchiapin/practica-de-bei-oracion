@@ -677,7 +677,7 @@ with sync_playwright() as p:
         R.check(not errs, '亂寫的 cfg 沒有網頁錯誤 %s' % errs)
         b.close()
 
-# ===== 逐題紀錄（class_plays，老師中心「答錯統計」用）=====
+# ===== 逐題紀錄（class_plays，華師工具箱「答錯統計」用）=====
 with sync_playwright() as p:
     clsdb = dict(cust_db([], cust_entries(10)), **{'classes/' + CID: {'owner': 'T1', 'showBoard': False}})
     b, pg, errs = page(p, '?class=' + CID + '&bank=' + SID, db=clsdb)
@@ -789,7 +789,7 @@ with sync_playwright() as p:
         R.check(m['strip'] > 20 and m['ib'] and m['gear'] and m['ticket'] >= 3, '首頁（%s）：上方小圖、ⓘ、⚙、關卡都在 %s' % (_nm, m))
         b.close()
 
-# ===== 句子清單檔 sentences.json 要跟 index.html 的句子一致（老師中心「自訂句庫」靠它挑句子）=====
+# ===== 句子清單檔 sentences.json 要跟 index.html 的句子一致（華師工具箱「自訂句庫」靠它挑句子）=====
 import subprocess
 _r = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), '..', 'tools', 'make_sentences.py'), '--check'], capture_output=True, text=True)
 R.check(_r.returncode == 0, 'sentences.json 與遊戲句子一致：' + (_r.stdout + _r.stderr).strip()[:120])

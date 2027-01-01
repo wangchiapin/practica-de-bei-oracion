@@ -1,4 +1,4 @@
-# 從 index.html 的 DATA 產生 sentences.json（給老師管理中心「自訂句庫」挑句子用）
+# 從 index.html 的 DATA 產生 sentences.json（給華師工具箱「自訂句庫」挑句子用）
 # 用法：python3 tools/make_sentences.py          → 重新產生 sentences.json
 #       python3 tools/make_sentences.py --check  → 只檢查是否過期（過期就回傳 1）
 import os, sys, json

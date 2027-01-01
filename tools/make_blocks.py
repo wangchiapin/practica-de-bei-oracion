@@ -1,4 +1,4 @@
-# 產生 blocks.json（老師中心「積木組句」用）：「物品 被 (誰) 動作 了」。
+# 產生 blocks.json（華師工具箱「積木組句」用）：「物品 被 (誰) 動作 了」。
 # 句子、讀音、西英文全部取自遊戲現有的肯定句（讀音照 GoodTeacher），圖由遊戲用 sceneM／sceneD 現場畫。
 # 並實際把「每個事件 × 每個人物（含不指定）」都畫一次，畫不出來就失敗。
 # 用法：python3 tools/make_blocks.py          → 重新產生 blocks.json
