@@ -626,8 +626,8 @@ def counts(pg):
     return pg.evaluate("(()=>{const c={A:0,L:0,P:0};ST.qs.forEach(q=>c[q.type]++);return c})()")
 with sync_playwright() as p:
     cases = [
-        ('沒有 cfg', None, 10, {k: v for k, v in BASEMIX.items()}),
-        ('20 題照原本', {'n': 20, 'mix': 'orig'}, 20, {k: v * 2 for k, v in BASEMIX.items()}),
+        ('沒有 cfg（平均）', None, 10, {'A': 4, 'L': 3, 'P': 3}),
+        ('20 題舊資料 orig 當平均', {'n': 20, 'mix': 'orig'}, 20, {'A': 8, 'L': 6, 'P': 6}),
         ('30 題平均', {'n': 30, 'mix': 'even'}, 30, {'A': 10, 'L': 10, 'P': 10}),
         ('10 題平均', {'n': 10, 'mix': 'even'}, 10, {'A': 4, 'L': 3, 'P': 3}),
         ('30 題多聽力', {'n': 30, 'mix': 'L'}, 30, {'A': 8, 'L': 15, 'P': 7}),
@@ -668,11 +668,11 @@ with sync_playwright() as p:
     pg.wait_for_timeout(600)
     R.check(pg.evaluate("ST.final.firstOK") == 20 and pg.evaluate("ST.final.stars") == 1, '30 題第一次答對 20 題：1 顆星（按比例）')
     b.close()
-    # 壞設定：亂寫的 cfg → 回到 10 題、照原本
+    # 壞設定：亂寫的 cfg → 回到 10 題、平均
     for bad in [{'n': 99, 'mix': 'zzz'}, {'n': '20', 'mix': 'orig'}, 'oops', {'n': 20}]:
         b, pg, errs = page(p, '?bank=' + SID, db=cfg_db(12, bad))
         pg.fill('#nm', 'Ana'); pg.locator('#bankStart').click(); pg.wait_for_timeout(400)
-        exp_n = 20 if (isinstance(bad, dict) and bad.get('n') in (20, '20')) else 10   # 數字寫成文字也認得；比例不對就用照原本
+        exp_n = 20 if (isinstance(bad, dict) and bad.get('n') in (20, '20')) else 10   # 數字寫成文字也認得；比例不對就用平均
         R.check(pg.evaluate("ST.qs.length") == exp_n, '亂寫的 cfg %s：不當機，題數 %s' % (bad, pg.evaluate("ST.qs.length")))
         R.check(not errs, '亂寫的 cfg 沒有網頁錯誤 %s' % errs)
         b.close()
