@@ -779,6 +779,14 @@ if True:
         pg.wait_for_timeout(300)
         R.check(pg.evaluate("ST.screen") == 'result' and not errs, '混用的句庫：玩完一輪沒有錯誤 %s' % errs)
         b.close()
+        # 工具箱兩種積木在這個遊戲都畫得出來：全部事件（打破、賣掉…）＋全部放置組合
+        _d = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+        _j = {x: json.load(open(os.path.join(_d, 'practica-de-%s-oracion' % x, 'blocks.json'), encoding='utf-8')) for x in ('ba', 'bei')}
+        rc = ['%s.%s' % (e['k'], 'mom') for e in _j['bei']['ev']] + ['me.%s.%s' % (o['k'], pl) for o in _j['ba']['ob'] for pl in o['to']]
+        b, pg, errs = page(p, '?bank=' + SID, db=cust_db([], cust_entries(10)))
+        _bad = pg.evaluate("rs=>rs.filter((r,i)=>{const o=custParse({tk:['我','把','好'],es:'',en:'',bl:r},i);return !(o&&o.sv&&o.img.length>300);})", rc)
+        R.check(not _bad and not errs, '兩種積木配方都畫得出圖（%d 個），畫不出：%s' % (len(rc), _bad[:5]))
+        b.close()
     _r = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), '..', 'tools', 'make_blocks.py'), '--check'], capture_output=True, text=True)
     R.check(_r.returncode == 0, 'blocks.json 與遊戲一致、每個組合都畫得出來：' + (_r.stdout + _r.stderr).strip()[:120])
 

@@ -1744,6 +1744,8 @@ function custParse(c,i){
  const o={id:'c'+(i+1),lv:0,custom:true,es:cleanS(c.es,200),en:cleanS(c.en,200),tok,im:/^[1-9][a-z0-9]{3,12}$/.test(String(c.im||''))?String(c.im):'',img:''};
  const bl=/^([a-z0-9_]{1,24})\.([a-z0-9]{1,12})$/.exec(String(c.bl||''));
  if(bl&&PERS[bl[2]]){const sp=blkSp(bl[1]);if(sp){try{const sv=(sp[0]==='D'?sceneD(sp[1],sp[2],bl[2]):sceneM(sp[1],bl[2]))[1];o.img='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv);o.sv=true;o.im='';}catch(e){}}}   /* 積木組句：圖由程式現場畫，不存圖片；事件代號只收遊戲裡真的有的 */
+ const pb=/^([a-z0-9]{1,12})\.([a-z0-9]{1,12})\.([a-z0-9]{1,12})$/.exec(String(c.bl||''));
+ if(pb&&PERS[pb[1]]&&OB[pb[2]]&&PL[pb[3]]){try{const sv=sceneP(pb[2],pb[3],pb[1])[1];o.img='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv);o.sv=true;o.im='';}catch(e){}}   /* 放到哪裡 */
  return o;
 }
 /* 積木組句的事件代號 → 場景（M：打破、弄髒…；D：賣掉、丟掉、拿走）。只認遊戲自己的場景表裡有的，亂填的畫不出來就當沒有圖 */
