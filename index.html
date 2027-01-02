@@ -1757,13 +1757,13 @@ function blkSp(k){
 async function custImgs(d){
  const need=new Set(BANK.cust.filter(x=>x.im).map(x=>x.im.charAt(0)));
  if(!need.size)return;
- const u=d&&d.updatedAt,ver=JSON.stringify(u&&u.seconds!=null?[u.seconds,u.nanoseconds]:(u==null?0:u)),key='babimg_'+BANK.id;
+ const u=d&&d.updatedAt,ver=JSON.stringify(u&&u.seconds!=null?[u.seconds,u.nanoseconds]:(u==null?0:u)),key='babimg2_'+BANK.id;
  let map=null;
  try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&c.v===ver&&c.m)map=c.m;}catch(e){}
  if(!map){
   map={};
   try{
-   const db=await fb();
+   const db=await repConn();   /* 圖片和句庫放在同一個專案（subscription-48d3c）；fb() 是排行榜的專案，讀不到圖 */
    await Promise.all(Array.from(need).map(async n=>{const sn=await db.collection('shared_babimgs').doc(BANK.id+'_'+n).get();if(sn.exists){const m=(sn.data()||{}).imgs||{};for(const k in m)map[k]=m[k];}}));
    try{localStorage.setItem(key,JSON.stringify({v:ver,m:map}));}catch(e){}
   }catch(e){console.warn('imgs',e);map={};}

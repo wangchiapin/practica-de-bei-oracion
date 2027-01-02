@@ -32,10 +32,12 @@ FAKE_FB = r"""
       return { docs: ks.map(k => ({ id: k.split('/').pop(), data: () => clone(DB[k]) })), size: ks.length }; } };
     return q; }
   const auth = { currentUser: null, async signInAnonymously(){ auth.currentUser = { uid: window.__uid || 'UID1' }; return { user: auth.currentUser }; } };
-  const fsInst = { collection: colRef };
-  const fire = () => fsInst; fire.FieldValue = { serverTimestamp: () => 'TS' };
+  const fsInst = { collection: colRef };   // 工具箱共用資料庫（subscription-48d3c，具名 app 'central'）
+  // 遊戲自己的排行榜資料庫（預設 app）是另一個專案，讀不到老師的句庫和圖片
+  const lbInst = { collection: p => p.startsWith('shared_bab') ? { doc: () => ({ async get(){ const e = new Error('denied'); e.code = 'permission-denied'; throw e; } }) } : colRef(p) };
+  const fire = () => lbInst; fire.FieldValue = { serverTimestamp: () => 'TS' };
   window.firebase = { __fake: true, apps: [], auth: () => auth, firestore: fire,
-    initializeApp(c, n){ if (window.__failConn) throw new Error('conn-fail'); const a = { name: n || '[DEFAULT]', auth: () => auth, firestore: () => fsInst }; this.apps.push(a); return a; } };
+    initializeApp(c, n){ if (window.__failConn) throw new Error('conn-fail'); const a = { name: n || '[DEFAULT]', auth: () => auth, firestore: () => n ? fsInst : lbInst }; this.apps.push(a); return a; } };
 })();
 """
 def route(r):
